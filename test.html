@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мяу-Тест ОП — 50 случайных вопросов</title>
+  <style>
+    :root {
+      --bg-pink: #fff0f6;
+      --card-bg: #ffffff;
+      --pink-soft: #ffe3ee;
+      --pink-mid: #ff8fab;
+      --pink-deep: #fb6f92;
+      --pink-dark: #c9184a;
+      --text-main: #4a2538;
+      --text-muted: #8c5a72;
+      --ok-bg: #e8fff3;
+      --bad-bg: #ffe5ec;
+      --bad-border: #ff4d6d;
+      --shadow: 0 12px 30px rgba(251, 111, 146, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 18%, #ffd6e7 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, #ffe5f1 0%, transparent 35%),
+        radial-gradient(circle at 80% 85%, #ffc2dc 0%, transparent 30%),
+        var(--bg-pink);
+      min-height: 100vh;
+      padding: 24px 14px 60px;
+    }
+
+    .app { max-width: 880px; margin: 0 auto; }
+
+    header {
+      background: var(--card-bg);
+      border: 2px solid var(--pink-soft);
+      border-radius: 28px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .cat-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffc2d1, #ff8fab);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: 0 6px 16px rgba(251, 111, 146, 0.28);
+      flex-shrink: 0;
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; color: var(--pink-dark); }
+    .subtitle { margin: 4px 0 0; font-size: 0.92rem; color: var(--text-muted); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    button, label.btn-soft {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-deep), var(--pink-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(201, 24, 74, 0.25);
+    }
+    .btn-soft { background: var(--pink-soft); color: var(--pink-dark); }
+    .btn-soft:hover, .btn-primary:hover { transform: translateY(-1px); }
+
+    .stats-bar {
+      background: var(--card-bg);
+      border: 2px solid var(--pink-soft);
+      border-radius: 22px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .progress-wrap {
+      flex: 1 1 220px;
+      height: 12px;
+      background: var(--pink-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink-mid), var(--pink-dark));
+      transition: width 0.25s ease;
+    }
+
+    .question-card, .result-card {
+      background: var(--card-bg);
+      border: 2px solid var(--pink-soft);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .q-meta {
+      display: inline-flex;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .q-text { font-size: 1.16rem; line-height: 1.45; font-weight: 600; margin: 0 0 20px; }
+    .options { display: grid; gap: 12px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff7fa;
+      border: 2px solid #ffd6e7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 1rem;
+      display: flex;
+      gap: 12px;
+    }
+
+    .option-btn:hover { border-color: var(--pink-mid); background: #ffeef5; }
+    .option-btn.selected {
+      border-color: var(--pink-dark);
+      background: #ffe0ec;
+      box-shadow: 0 0 0 3px rgba(251, 111, 146, 0.18);
+    }
+
+    .opt-key { font-weight: 800; color: var(--pink-dark); min-width: 22px; }
+    .nav-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 22px; }
+
+    .result-card { margin-top: 22px; display: none; }
+    .result-card.show { display: block; }
+
+    .score-box {
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f6, #ffe3ee);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--pink-dark); margin: 6px 0; }
+
+    .wrong-item {
+      border: 2px solid var(--bad-border);
+      background: var(--bad-bg);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .wrong-q { font-weight: 700; margin-bottom: 8px; }
+    .tag-bad { color: #b5173c; font-weight: 700; }
+    .tag-ok { color: #0f766e; font-weight: 700; }
+    .kitty-strip { text-align: center; margin-top: 18px; font-size: 1.35rem; letter-spacing: 6px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="cat-avatar">🐱</div>
+        <div>
+          <h1>Мяу-Тест ОП</h1>
+          <p class="subtitle" id="dbInfo">Загрузка вопросов из файла...</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="btn-soft">
+          Загрузить .txt
+          <input type="file" id="fileInput" accept=".txt" hidden />
+        </label>
+        <button class="btn-primary" id="btnFinish">Завершить</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div>Вопрос: <strong id="qCounter">0 / 0</strong></div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+      <div>Отвечено: <strong id="answeredInfo">0 / 0</strong></div>
+    </div>
+
+    <main class="question-card" id="questionCard">
+      <div class="q-meta" id="qMeta">🐾 Вопрос #1 · 2 балла</div>
+      <p class="q-text" id="qText">Положите «ОП тест..txt» рядом с index.html или выберите файл кнопкой «Загрузить .txt».</p>
+      <div class="options" id="optionsBox"></div>
+      <div class="nav-row">
+        <button class="btn-soft" id="btnPrev">← Назад</button>
+        <button class="btn-primary" id="btnNext">Далее →</button>
+      </div>
+    </main>
+
+    <section class="result-card" id="resultCard">
+      <div class="score-box">
+        <div id="catMood" style="font-size: 46px;">😻</div>
+        <div class="score-big" id="scoreText">0 / 0 баллов</div>
+        <div id="scoreSub"></div>
+      </div>
+      <h2 style="margin: 0 0 14px; color: var(--pink-dark);">Неправильные вопросы</h2>
+      <div id="wrongList"></div>
+    </section>
+
+    <div class="kitty-strip">(=^･ω･^=) ♡ ฅ^•ﻌ•^ฅ ♡ (=^-ω-^=)</div>
+  </div>
+
+  <script>
+    const POINTS_PER_Q = 2;
+    const QUIZ_SIZE = 50;
+
+    let DB = [];
+    let quiz = [];
+    let currentIdx = 0;
+    let userAnswers = {};
+
+    function parseQuestions(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const db = [];
+      let current = null;
+
+      for (const line of lines) {
+        const optMatch = line.match(/^([A-E])\.\s*(.+)$/);
+        const ansMatch = line.match(/^ANSWER:\s*([A-E])$/i);
+
+        if (ansMatch && current) {
+          current.answer = ansMatch[1].toUpperCase();
+          if (current.question && current.options.length >= 2) {
+            current.id = db.length + 1;
+            db.push(current);
+          }
+          current = null;
+        } else if (optMatch && current) {
+          current.options.push({ key: optMatch[1].toUpperCase(), text: optMatch[2] });
+        } else {
+          if (!current) current = { question: line, options: [], answer: null };
+          else if (current.options.length === 0) current.question += " " + line;
+        }
+      }
+      return db;
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startRandom50() {
+      if (!DB.length) return;
+      quiz = shuffle(DB).slice(0, QUIZ_SIZE);
+      currentIdx = 0;
+      userAnswers = {};
+      document.getElementById("resultCard").classList.remove("show");
+      document.getElementById("dbInfo").textContent =
+        `В файле: ${DB.length} · Выбрано случайно: ${quiz.length} · Макс: ${quiz.length * POINTS_PER_Q}`;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = quiz[currentIdx];
+      if (!item) return;
+
+      const answered = Object.keys(userAnswers).length;
+      document.getElementById("qCounter").textContent = `${currentIdx + 1} / ${quiz.length}`;
+      document.getElementById("answeredInfo").textContent = `${answered} / ${quiz.length}`;
+      document.getElementById("progressBar").style.width = `${(answered / quiz.length) * 100}%`;
+      document.getElementById("qMeta").textContent = `🐾 Вопрос #${item.id} (${currentIdx + 1} из ${quiz.length}) · ${POINTS_PER_Q} балла`;
+      document.getElementById("qText").textContent = item.question;
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      item.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (userAnswers[currentIdx] === opt.key ? " selected" : "");
+        btn.innerHTML = `<span class="opt-key">${opt.key}.</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => {
+          userAnswers[currentIdx] = opt.key;
+          renderQuestion();
+        });
+        box.appendChild(btn);
+      });
+
+      document.getElementById("btnPrev").disabled = currentIdx === 0;
+      document.getElementById("btnNext").textContent = currentIdx === quiz.length - 1 ? "К результату ✓" : "Далее →";
+    }
+
+    function finishQuiz() {
+      if (!quiz.length) return;
+
+      let correct = 0;
+      const wrong = [];
+
+      quiz.forEach((item, idx) => {
+        const chosen = userAnswers[idx] || null;
+        if (chosen === item.answer) correct++;
+        else wrong.push({ item, chosen });
+      });
+
+      const maxScore = quiz.length * POINTS_PER_Q;
+      const score = correct * POINTS_PER_Q;
+
+      document.getElementById("scoreText").textContent = `${score} / ${maxScore} баллов`;
+      document.getElementById("scoreSub").textContent =
+        `Правильно: ${correct} из ${quiz.length} · Ошибок: ${wrong.length}`;
+      document.getElementById("catMood").textContent =
+        score >= maxScore * 0.8 ? "😻" : score >= maxScore * 0.5 ? "😺" : "😿";
+
+      const wrongList = document.getElementById("wrongList");
+      if (!wrong.length) {
+        wrongList.innerHTML = `<p class="tag-ok">Мяу! Все ответы правильные! 🎉</p>`;
+      } else {
+        wrongList.innerHTML = wrong.map(({ item, chosen }) => {
+          const chosenOpt = item.options.find(o => o.key === chosen);
+          const rightOpt = item.options.find(o => o.key === item.answer);
+          return `
+            <div class="wrong-item">
+              <div class="wrong-q">😿 Вопрос #${item.id}: ${item.question}</div>
+              <div>Ваш ответ: <span class="tag-bad">${chosen ? `${chosen}. ${chosenOpt ? chosenOpt.text : ""}` : "Не выбран"}</span></div>
+              <div>Правильный ответ: <span class="tag-ok">${item.answer}. ${rightOpt ? rightOpt.text : ""}</span></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const res = document.getElementById("resultCard");
+      res.classList.add("show");
+      res.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      DB = parseQuestions(text);
+      startRandom50();
+    });
+
+    document.getElementById("btnFinish").addEventListener("click", finishQuiz);
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (currentIdx < quiz.length - 1) { currentIdx++; renderQuestion(); }
+      else finishQuiz();
+    });
+
+    fetch("./ОП тест..txt")
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(text => {
+        DB = parseQuestions(text);
+        startRandom50();
+      })
+      .catch(() => {
+        document.getElementById("dbInfo").textContent = "Выберите «ОП тест..txt» кнопкой «Загрузить .txt»";
+      });
+  </script>
+</body>
+</html>
